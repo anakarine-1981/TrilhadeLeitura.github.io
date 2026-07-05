@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RED · Trilhas de Leitura — Cabo de Santo Agostinho</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Work+Sans:wght@400;500;600;700&display=swap');
+
+:root{
+  --sky:#0EA5E9;
+  --sky-deep:#0369A1;
+  --sky-dark:#0B4A6F;
+  --coral:#FF6B4A;
+  --sun:#FFB800;
+  --leaf:#22C55E;
+  --berry:#EC4899;
+  --turq:#14B8A6;
+  --sand:#FFFDF7;
+  --paper:#FFFFFF;
+  --ink:#1E2340;
+  --ink-soft:#5B6480;
+  --line:#E6ECF3;
+  --radius:16px;
+  --shadow: 0 3px 12px rgba(14,90,140,.10), 0 1px 3px rgba(14,90,140,.08);
+  --n0-bg:#FFE1D6; --n0-fg:#D6431E;
+  --n1-bg:#FFF1C2; --n1-fg:#B8790A;
+  --n2-bg:#CCF5EF; --n2-fg:#0D8A7A;
+  --n3-bg:#D3F7DC; --n3-fg:#15803D;
+  --n4-bg:#FBDCEF; --n4-fg:#BE185D;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--sand);
+  color:var(--ink);
+  font-family:'Work Sans', system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,.display{
+  font-family:'Baloo 2', 'Work Sans', sans-serif;
+  font-weight:700;
+  color:var(--sky-dark);
+}
+button{font-family:inherit;}
+
+/* ---------- loading ---------- */
+#loading-screen{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;
+  background:linear-gradient(135deg, var(--sky-deep), var(--turq));color:#fff;
+}
+.loader-ring{width:46px;height:46px;border-radius:50%;border:4px solid rgba(255,255,255,.3);border-top-color:var(--sun);animation:spin 0.9s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ---------- app shell ---------- */
+#app{max-width:1060px;margin:0 auto;padding:0 18px 60px;}
+header.app-header{
+  background:linear-gradient(120deg, var(--sky-deep) 0%, var(--sky) 55%, var(--turq) 100%);
+  color:#fff; margin:0 -18px 0; padding:20px 18px 62px; position:relative; overflow:hidden;
+}
+header.app-header::after{
+  content:""; position:absolute; left:0; right:0; bottom:0; height:34px;
+  background: radial-gradient(circle at 10px 0, transparent 12px, var(--sand) 13px) 0 -2px/40px 20px repeat-x;
+}
+.header-inner{position:relative;z-index:2;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;}
+.wordmark{display:flex;align-items:center;gap:12px;}
+.logo-slot{
+  width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.18);
+  border:2px solid rgba(255,255,255,.6); display:flex;align-items:center;justify-content:center;
+  font-size:22px; flex:none; cursor:pointer; overflow:hidden; position:relative;
+}
+.logo-slot img{width:100%;height:100%;object-fit:cover;}
+.logo-slot .hint{position:absolute;inset:0;background:rgba(11,74,111,.55);color:#fff;font-size:8.5px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;text-align:center;opacity:0;transition:opacity .15s;padding:2px;}
+.logo-slot:hover .hint{opacity:1;}
+.logo-remove{
+  position:absolute; top:-2px; right:-2px; width:16px;height:16px;border-radius:50%;background:var(--coral);
+  color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;border:1.5px solid #fff;cursor:pointer;
+}
+.wordmark h1{margin:0;color:#fff;font-size:24px;line-height:1.1;}
+.wordmark p{margin:2px 0 0;color:#E3F4FB;font-size:13px;font-weight:500;}
+.header-meta{font-size:12px;color:#E3F4FB;text-align:right;max-width:250px;}
+.header-meta strong{color:#fff;}
+
+nav.tabs{
+  display:flex;gap:6px;flex-wrap:wrap; background:var(--paper); border-radius:var(--radius); padding:6px;
+  margin-top:-42px; position:relative;z-index:3; box-shadow:var(--shadow);
+}
+nav.tabs button{
+  border:none;background:transparent;color:var(--ink-soft); padding:10px 14px;border-radius:12px;font-size:13.5px;font-weight:700;
+  cursor:pointer;display:flex;align-items:center;gap:7px;flex:1 1 auto;justify-content:center; transition:background .15s, color .15s; white-space:nowrap;
+}
+nav.tabs button .ico{font-size:16px;}
+nav.tabs button:hover{background:#EAF7FC;}
+nav.tabs button.active{background:var(--sky);color:#fff;}
+
+main#app-content{padding-top:22px;}
+
+.card{ background:var(--paper); border:1px solid var(--line); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow); }
+.card + .card{margin-top:16px;}
+.section-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
+.section-title h2{margin:0;font-size:20px;}
+.muted{color:var(--ink-soft);font-size:13.5px;}
+.pill{ display:inline-flex;align-items:center;gap:6px; padding:4px 11px;border-radius:999px;font-size:12px;font-weight:700; }
+.pill.nivel0{background:var(--n0-bg);color:var(--n0-fg);}
+.pill.nivel1{background:var(--n1-bg);color:var(--n1-fg);}
+.pill.nivel2{background:var(--n2-bg);color:var(--n2-fg);}
+.pill.nivel3{background:var(--n3-bg);color:var(--n3-fg);}
+.pill.nivel4{background:var(--n4-bg);color:var(--n4-fg);}
+.beyond-tag{
+  display:inline-block; margin-left:6px; padding:1px 7px; border-radius:999px; background:var(--sky-dark); color:#fff;
+  font-size:9.5px; font-weight:700; text-transform:uppercase; letter-spacing:.4px; vertical-align:middle;
+}
+.bncc-tag{
+  display:inline-block; padding:2px 8px; border-radius:999px; background:#EAF7FC; color:var(--sky-deep);
+  font-size:10px; font-weight:700; border:1px solid #BFE7F5;
+}
+
+.btn{ border:none;border-radius:12px;padding:10px 16px;font-weight:700;font-size:13.5px; cursor:pointer;display:inline-flex;align-items:center;gap:8px; transition:transform .08s ease, box-shadow .15s ease, opacity .15s; }
+.btn:active{transform:translateY(1px);}
+.btn-primary{background:var(--coral);color:#fff;}
+.btn-primary:hover{box-shadow:0 4px 14px rgba(255,107,74,.4);}
+.btn-secondary{background:var(--sky-deep);color:#fff;}
+.btn-ghost{background:transparent;color:var(--sky-deep);border:1.5px solid var(--line);}
+.btn-ghost:hover{border-color:var(--sky-deep);}
+.btn-danger{background:#fff;color:#C0392B;border:1.5px solid #F5C6BC;}
+.btn:disabled{opacity:.45;cursor:not-allowed;}
+.btn.full{width:100%;justify-content:center;}
+
+input[type=text], input[type=number], input[type=file], select{
+  font-family:inherit;font-size:14px; border:1.5px solid var(--line); border-radius:10px;padding:9px 12px; background:#fff;color:var(--ink); width:100%;
+}
+input[type=text]:focus, input[type=number]:focus, select:focus{outline:2px solid var(--turq);outline-offset:1px;}
+label{font-size:12.5px;font-weight:700;color:var(--ink-soft);display:block;margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px;}
+.field{margin-bottom:14px;}
+.row{display:flex;gap:12px;flex-wrap:wrap;}
+.row > *{flex:1 1 180px;}
+
+.empty{text-align:center;padding:46px 20px;color:var(--ink-soft);}
+.empty .big{font-size:34px;display:block;margin-bottom:10px;}
+
+/* ---------- Turma tab ---------- */
+.student-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:16px;}
+.student-card{ border:1px solid var(--line);border-radius:14px;padding:14px;background:#FCFEFF; display:flex;flex-direction:column;gap:8px;position:relative; }
+.student-card .name{font-weight:700;font-size:15.5px;color:var(--sky-dark);}
+.student-card .stats{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--ink-soft);}
+.student-card .remove{ position:absolute;top:8px;right:8px;background:none;border:none;color:#C3CBDA; cursor:pointer;font-size:13px;padding:4px;line-height:1; }
+.student-card .remove:hover{color:#C0392B;}
+.mini-trail{display:flex;gap:4px;margin-top:2px;}
+.mini-trail span{width:9px;height:9px;border-radius:50%;background:var(--line);}
+.mini-trail span.on{background:var(--sun);}
+.provas-note{font-size:11px;color:var(--turq);font-weight:700;}
+
+/* ---------- Missão tab ---------- */
+.mission-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:8px;}
+.mission-card{ border:1.5px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;background:#fff; text-align:left;font-family:inherit; transition:border-color .15s, background .15s, transform .1s; }
+.mission-card:hover{border-color:var(--turq); transform:translateY(-1px);}
+.mission-card.selected{border-color:var(--coral);background:#FFF3EE;}
+.mission-card .ico{font-size:26px;}
+.mission-card .label{font-weight:700;font-size:14px;color:var(--sky-dark);margin-top:6px;}
+.mission-card .sub{font-size:12px;color:var(--ink-soft);margin-top:2px;}
+
+.passage-box{ background:#FFFBF0;border:2px dashed var(--sun);border-radius:16px;padding:18px;margin-top:16px; }
+.passage-box h4{margin:0 0 4px;font-size:15px;}
+.passage-box .meta{font-size:11.5px;color:var(--ink-soft);font-weight:600;margin-bottom:10px;}
+.passage-box p.text{font-size:16.5px;line-height:1.75;color:var(--ink);}
+.question-list{margin-top:14px;display:flex;flex-direction:column;gap:8px;}
+.question-item{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--sky-deep);font-weight:600;}
+.wordlist-columns{
+  margin-top:14px; columns:4 140px; column-gap:14px;
+}
+.wordlist-columns .w-item{
+  break-inside:avoid; padding:6px 4px; font-size:16px; font-weight:700; font-family:'Baloo 2',sans-serif;
+  color:var(--sky-dark); border-bottom:1px dashed var(--line);
+  text-transform:uppercase; letter-spacing:.6px;
+}
+@media (max-width:640px){ .wordlist-columns{ columns:2 120px; } }
+.sentence-list{margin:14px 0 0;padding:0;list-style:none;counter-reset:frase;}
+.sentence-list li{
+  counter-increment:frase; position:relative; padding:9px 14px 9px 40px; margin-bottom:8px;
+  background:#fff; border:1px solid var(--line); border-radius:10px; font-size:15px; color:var(--ink);
+}
+.sentence-list li::before{
+  content:counter(frase); position:absolute; left:10px; top:50%; transform:translateY(-50%);
+  width:20px; height:20px; border-radius:50%; background:var(--sky); color:#fff;
+  font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center;
+}
+.question-item .num{color:var(--coral);margin-right:4px;}
+
+.stopwatch-wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:16px;}
+.stopwatch-ring{position:relative;width:96px;height:96px;flex:none;display:flex;align-items:center;justify-content:center;
+  border-radius:50%; background:#F1FBFF; border:4px solid var(--sky);}
+.stopwatch-ring.running{border-color:var(--coral);}
+.stopwatch-ring .dot{position:absolute;top:10px;right:14px;width:8px;height:8px;border-radius:50%;background:var(--coral);opacity:0;}
+.stopwatch-ring.running .dot{opacity:1;animation:pulse-dot 1s infinite;}
+@keyframes pulse-dot{0%,100%{opacity:1;}50%{opacity:.2;}}
+.stopwatch-ring .num{font-family:'Baloo 2',sans-serif;font-size:20px;font-weight:700;color:var(--sky-dark);}
+.timer-actions{display:flex;gap:8px;flex-wrap:wrap;}
+
+.choice-group{display:flex;gap:8px;flex-wrap:wrap;}
+.choice-btn{ border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:9px 13px;font-size:13px;font-weight:700; cursor:pointer;color:var(--ink-soft); }
+.choice-btn.on{border-color:var(--turq);background:#E6FBF7;color:var(--0D8A7A, #0D8A7A);}
+.qa-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;flex-wrap:wrap;}
+.qa-row .q{font-size:13px;color:var(--ink);flex:1 1 220px;}
+.qa-toggle{display:flex;gap:6px;}
+.qa-toggle button{border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--ink-soft);}
+.qa-toggle button.on-yes.active{background:#D3F7DC;border-color:var(--leaf);color:#15803D;}
+.qa-toggle button.on-no.active{background:#FFE1D6;border-color:var(--coral);color:#D6431E;}
+
+.suggestion-box{ margin-top:16px;padding:14px 16px;border-radius:12px;background:#F1FBFF; }
+.suggestion-box .metrics-row{display:flex;gap:18px;flex-wrap:wrap;}
+.metric-chip{text-align:center;}
+.metric-chip .val{font-family:'Baloo 2',sans-serif;font-size:22px;font-weight:700;color:var(--sky-dark);}
+.metric-chip .lbl{font-size:10.5px;color:var(--ink-soft);font-weight:600;text-transform:uppercase;}
+.suggestion-box .gate-note{margin-top:10px;font-size:12.5px;color:var(--ink-soft);line-height:1.4;}
+.gate-dots{display:inline-flex;gap:4px;vertical-align:middle;margin-left:4px;}
+.gate-dots span{width:8px;height:8px;border-radius:50%;background:#E6ECF3;display:inline-block;}
+.gate-dots span.on{background:var(--coral);}
+
+.result-panel{border-radius:14px;padding:20px;margin-top:16px;}
+.result-panel.subiu{background:linear-gradient(135deg,#FFF6DD,#D3F7DC);}
+.result-panel.confirmando{background:#FFF6E9;}
+.result-panel.mantido{background:#F0F7FB;}
+.result-panel h3{margin:0 0 8px;font-size:18px;}
+.result-panel p{margin:0 0 4px;font-size:13.5px;color:var(--ink-soft);line-height:1.5;}
+
+/* ---------- Trilhas tab ---------- */
+.ladder-wrap{margin-top:18px;overflow-x:auto;}
+.trail-svg-wrap{margin-top:18px;overflow-x:auto;}
+.badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;}
+.badge-chip{ display:flex;align-items:center;gap:8px;background:#FFF6DD;border:1px solid #FFE4A3; border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;color:#B8790A; }
+.badge-chip .ico{font-size:16px;}
+.override-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px;}
+.override-row select{width:auto;min-width:190px;}
+
+/* ---------- Painel tab ---------- */
+.chart-wrap{margin-top:16px;overflow-x:auto;}
+.bar-row{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.bar-row .label{width:120px;font-size:13px;font-weight:600;color:var(--ink-soft);flex:none;}
+.bar-track{flex:1;height:16px;background:#EEF3F8;border-radius:999px;overflow:hidden;display:flex;}
+.bar-fill{height:100%;border-radius:999px;}
+.bar-row .pct{width:46px;text-align:right;font-size:13px;font-weight:700;color:var(--sky-dark);flex:none;}
+.compare-note{font-size:12px;color:var(--ink-soft);margin-top:-6px;margin-bottom:18px;}
+.callout{ margin-top:6px;margin-bottom:18px;padding:12px 14px;border-radius:12px;background:#FBDCEF;border:1px solid #F6B9DE;font-size:12.5px;color:#8A1259;line-height:1.5; }
+.callout-blue{ margin-top:6px;margin-bottom:18px;padding:12px 14px;border-radius:12px;background:#EAF7FC;border:1px solid #BFE7F5;font-size:12.5px;color:var(--sky-deep);line-height:1.5; }
+
+table.sessions{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px;}
+table.sessions th{text-align:left;color:var(--ink-soft);font-weight:700;font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;padding:8px 10px;border-bottom:1.5px solid var(--line);}
+table.sessions td{padding:9px 10px;border-bottom:1px solid var(--line);}
+table.sessions tr:last-child td{border-bottom:none;}
+
+/* ---------- Guia tab ---------- */
+.guide-steps{counter-reset:step;list-style:none;padding:0;margin:14px 0 0;}
+.guide-steps li{ counter-increment:step;position:relative;padding:8px 0 8px 38px;font-size:14px;line-height:1.55; }
+.guide-steps li::before{ content:counter(step);position:absolute;left:0;top:7px;width:24px;height:24px;border-radius:50%; background:var(--sky);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center; }
+.level-def{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:14px;}
+.level-def .box{border:1px solid var(--line);border-radius:12px;padding:14px;}
+.level-def .box h4{margin:0 0 6px;font-size:14px;display:flex;align-items:center;flex-wrap:wrap;gap:4px;}
+.level-def .box p{margin:0 0 8px;font-size:12.5px;color:var(--ink-soft);line-height:1.5;}
+.level-def .box .specs{font-size:11px;color:var(--ink-soft);display:flex;gap:8px;flex-wrap:wrap;}
+.level-def .box .specs b{color:var(--sky-dark);}
+
+.rubric-wrap{overflow-x:auto;margin-top:14px;}
+table.rubric{width:100%;border-collapse:collapse;min-width:640px;font-size:12.5px;}
+table.rubric th{ background:var(--sky-deep);color:#fff;text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.3px; padding:9px 12px; }
+table.rubric th:first-child{border-radius:10px 0 0 0;}
+table.rubric th:last-child{border-radius:0 10px 0 0;}
+table.rubric td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5;color:var(--ink);}
+table.rubric td.dim{font-weight:700;color:var(--sky-dark);background:#F1FBFF;white-space:nowrap;}
+table.rubric tr:nth-child(odd) td:not(.dim){background:#FCFEFF;}
+.rubric-note{ margin-top:14px;padding:12px 14px;border-radius:12px;background:#E6FBF7;border:1px solid #B9EFE5; font-size:12.5px;color:#0D6B5D;line-height:1.55; }
+.rubric-note strong{color:#0A4F44;}
+
+.score-map{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;}
+.score-chip{ flex:1 1 110px; border-radius:12px;padding:10px 12px;text-align:center; }
+.score-chip .pts{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:16px;}
+.score-chip .lbl{font-size:11px;margin-top:2px;}
+
+.bncc-box{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px;}
+.bncc-box .code{font-family:'Baloo 2',sans-serif;font-weight:700;color:var(--sky-deep);font-size:14px;}
+.bncc-box p{margin:4px 0 0;font-size:12.5px;color:var(--ink-soft);line-height:1.5;}
+
+/* toast */
+#toast-container{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:99;display:flex;flex-direction:column;gap:8px;align-items:center;}
+.toast{ background:var(--sky-dark);color:#fff;padding:12px 20px;border-radius:12px;font-size:13.5px;font-weight:700; box-shadow:0 6px 20px rgba(11,74,111,.35); animation:toast-in .25s ease; display:flex;align-items:center;gap:8px; }
+@keyframes toast-in{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+footer.app-footer{margin-top:34px;text-align:center;font-size:11.5px;color:var(--ink-soft);}
+
+@media (max-width:600px){
+  .wordmark h1{font-size:20px;}
+  .header-meta{display:none;}
+  nav.tabs button .label{display:none;}
+  nav.tabs button{flex:0 0 auto;padding:10px;}
+  .bar-row .label{width:84px;font-size:11.5px;}
+}
+@media print{
+  header.app-header, nav.tabs, footer.app-footer, .no-print{display:none !important;}
+  body{background:#fff;}
+  #app{max-width:100%;padding:0;}
+  .card{box-shadow:none;border:1px solid #ccc;}
+}
+</style>
+</head>
+<body>
+
+<div id="loading-screen">
+  <div class="loader-ring"></div>
+  <div>A preparar a trilha de leitura&hellip;</div>
+</div>
+
+<div id="app" style="display:none;">
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="wordmark">
+        <div class="logo-slot" id="logo-slot" onclick="document.getElementById('logo-input').click()" title="Clique para trocar o brasão do município">
+          <span id="logo-emoji" style="display:none;">🧭</span>
+          <img id="logo-img" src="" alt="Brasão do Cabo de Santo Agostinho">
+          <div class="hint">Trocar brasão</div>
+        </div>
+        <input type="file" id="logo-input" accept="image/*" style="display:none;" onchange="carregarLogo(event)">
+        <div>
+          <h1>RED · Trilhas de Leitura</h1>
+          <p>Prefeitura do Cabo de Santo Agostinho · Secretaria de Educação · 2.º ano</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <div><strong id="hdr-date"></strong></div>
+        <div>Alinhado à BNCC e ao CAED · dados privados desta conta</div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs"></nav>
+  <main id="app-content"></main>
+
+  <footer class="app-footer">
+    Ferramenta de apoio diário ao professor · Projeto CTSA/STE@M — Formação Docente na Era Digital
+  </footer>
+</div>
+
+<div id="toast-container"></div>
+
+<script>
+/* ======================= DATA ======================= */
+const STORAGE_KEY = 'red-cabo:estado';
+const LOGO_KEY = 'red-cabo:logo';
+const DEFAULT_LOGO = 'data:image/png;base64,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';
+const PROVAS_PADRAO = 2;
+
+// Cinco níveis. Pré-leitor, Iniciante e Fluente correspondem à escala usada
+// pelo CAED (Avaliação de Fluência Somativa). Intermediário e Avançado são
+// uma extensão própria desta ferramenta, para revelar patamares que a
+// avaliação de 3 níveis do CAED não distingue.
+const NIVEIS = [
+  { key:'pre', label:'Pré-leitor', caed:true, alvoPalavras:'banco de 50 palavras (por missão)', perguntas:0,
+    desc:'Lê o banco de palavras da missão escolhida, em letras de imprensa maiúsculas — foco puro na descodificação, sem texto corrido.' },
+  { key:'iniciante', label:'Leitor iniciante', caed:true, alvoPalavras:'10 frases (por missão)', perguntas:0,
+    desc:'Lê 10 frases simples e independentes da missão escolhida — já lê orações completas, mas ainda não um texto corrido.' },
+  { key:'intermediario', label:'Leitor intermediário', caed:false, alvoPalavras:'~100 palavras', perguntas:2,
+    desc:'Lê um parágrafo corrido com fluência crescente; responde a duas perguntas de compreensão.' },
+  { key:'fluente', label:'Leitor fluente', caed:true, alvoPalavras:'~130 palavras', perguntas:2,
+    desc:'Lê um parágrafo mais longo e elaborado, com ritmo e precisão, compreendendo o essencial sem apoio.' },
+  { key:'avancado', label:'Leitor avançado', caed:false, alvoPalavras:'mais de 160 palavras', perguntas:3,
+    desc:'Lê um texto longo e rico em vocabulário, respondendo a três perguntas, incluindo inferências.' },
+];
+
+// Cada missão territorial tem um texto próprio, original, para cada um dos
+// cinco níveis — o comprimento e o número de perguntas crescem com o nível,
+// para que a atividade em si fique mais exigente à medida que a criança avança.
+// Lista de palavras do Cabo de Santo Agostinho para a atividade de descodificação
+// do nível Pré-leitor — nomes de lugares, história e vocabulário do território,
+// partilhada pelas três missões (o nível 1 não distingue ainda por missão).
+const PALAVRAS_TURISMO = ['MAR','SOL','ONDA','AREIA','PEDRA','PRAIA','PEIXE','PAIVA','XARÉU','GAIBU','NAZARÉ','VERÃO','ENSEADA','PARAÍSO','CALHETAS','ITAPUAMA','LITORAL','COQUEIRO','MIRANTE','JANGADA','MANGUEZAL','ATLÂNTICA','NATUREZA','BIODIVERSIDADE','PESCADOR','VILA','CONCHA','BARCO','VENTO','CÉU','ÁGUA','ILHA','SOMBRA','TOALHA','ÓCULOS','BRONZEADO','CARANGUEJO','ESTRELA','RECIFE','MARÉ','BRISA','HORIZONTE','QUIOSQUE','PASSEIO','BOTE','SALGADO','TURISTA','CANOA','SEREIA','FAROL'];
+const PALAVRAS_FEIRA = ['IGREJA','CASTELO','RUÍNAS','ENGENHO','NABUCO','CULTURA','HISTÓRIA','AGOSTINHO','MASSANGANA','PERNAMBUCO','NORDESTE','ARTESANATO','CERÂMICA','ABOLIÇÃO','COMÉRCIO','ECONOMIA','BARRO','TRILHA','FEIRA','FRUTA','BANCA','VENDA','MOEDA','TROCO','DOCE','BOLO','MESA','ROUPA','TECIDO','COSTURA','RENDA','BORDADO','PANELA','CESTO','LOUÇA','VASILHA','BARRACA','CLIENTE','PREÇO','PRODUTO','VENDEDOR','FREGUÊS','COMPRAR','TROCAR','SACOLA','BALANÇA','ORIGEM','MEMÓRIA','TRADIÇÃO','PATRIMÔNIO'];
+const PALAVRAS_PORTO = ['CABO','PORTO','CARGA','NAVIO','FORTE','SUL','RIO','SUAPE','LAMA','MATA','INDÚSTRIA','ESTALEIRO','REFINARIA','CONTÊINER','DESENVOLVIMENTO','SUSTENTABILIDADE','GUINDASTE','CAMINHÃO','CAPACETE','COLETE','EMPRESA','TRANSPORTE','PLATAFORMA','EMBARQUE','DESCARGA','FÁBRICA','MOTOR','FREIO','ESTRUTURA','SEGURANÇA','RESISTENTE','GUARDA','TURNO','CHEGADA','FORÇA','GRANDE','CONSTRUÇÃO','TRABALHADOR','RODA','MURO','TIJOLO','TUBO','SACO','CUBO','DURO','MACIO','PESADO','APITO','SINO','FUMO'];
+
+const MISSOES = {
+  turismo: {
+    label: 'Farol & Praia', sub: 'Turismo', ico: '🏖️', badge: 'Explorador do Farol',
+    niveis: [
+      { tipo:'lista', palavras: PALAVRAS_TURISMO },
+      { tipo:'frases', frases: [
+        'O sol brilha forte na praia.',
+        'Os barcos saem cedo para pescar.',
+        'As crianças brincam na areia macia.',
+        'O mar está azul e calmo hoje.',
+        'Os turistas visitam o farol antigo.',
+        'A jangada navega perto da costa.',
+        'O caranguejo se esconde na pedra.',
+        'As ondas quebram perto da areia.',
+        'O coqueiro balança com o vento.',
+        'À noite, o farol acende a luz.'
+      ]},
+      { corpo:'Na praia do Cabo de Santo Agostinho, o sol desponta no horizonte bem cedo, tingindo o céu de tons alaranjados que se refletem no mar. Os barcos de pesca, coloridos e enfeitados, partem rumo ao mar aberto em busca do sustento diário. As crianças correm descalças pela areia macia e morna, brincando alegremente perto das ondas que quebram suavemente na costa. Junto às pedras, escondem-se caranguejos curiosos, enquanto conchas de formas variadas esperam para ser descobertas. Ao entardecer, quando o sol começa a se esconder no horizonte, o farol acende a sua luz potente, orientando os pescadores de volta ao porto seguro.',
+        perguntas:[{texto:'O que os caranguejos fazem junto às pedras?', dica:'escondem-se'},{texto:'O que o farol faz ao entardecer?', dica:'acende a luz para orientar os pescadores'}] },
+      { corpo:'Na praia do Cabo de Santo Agostinho, o sol desponta no horizonte bem cedo, tingindo o céu de tons alaranjados e rosados que se refletem suavemente no mar calmo. Os barcos de pesca, coloridos e enfeitados com bandeirinhas, partem rumo ao mar aberto e imenso em busca do sustento diário das famílias locais. As crianças correm descalças pela areia macia e morna, brincando alegremente perto das ondas que quebram suavemente na costa arenosa. Junto às pedras escuras, escondem-se caranguejos curiosos e ariscos, enquanto conchas de formas e cores variadas esperam pacientemente para ser descobertas por olhos atentos. Os turistas caminham devagar pelo litoral, admirando a paisagem e registrando cada momento em fotografias. Ao entardecer, quando o sol começa lentamente a se esconder no horizonte distante, o farol acende a sua luz potente e constante, orientando com precisão os pescadores de volta ao porto seguro.',
+        perguntas:[{texto:'O que os turistas fazem enquanto caminham pelo litoral?', dica:'admiram a paisagem e tiram fotografias'},{texto:'Como é a luz do farol ao entardecer?', dica:'potente e constante'}] },
+      { corpo:'Na praia do Cabo de Santo Agostinho, o sol desponta no horizonte bem cedo, tingindo o céu de tons alaranjados e rosados que se refletem suavemente no mar calmo e cristalino. Os barcos de pesca, coloridos e enfeitados com bandeirinhas, partem rumo ao mar aberto e imenso em busca do sustento diário das famílias locais, que dependem dessa tradição há gerações. As crianças correm descalças pela areia macia e morna, brincando alegremente perto das ondas que quebram suavemente na costa arenosa. Junto às pedras escuras, escondem-se caranguejos curiosos e ariscos, enquanto conchas de formas e cores variadas esperam pacientemente para ser descobertas por olhos atentos. Os turistas caminham devagar pelo litoral, admirando a paisagem exuberante e registrando cada momento em fotografias que guardarão para sempre. Muitos deles aproveitam para provar a culinária local, rica em peixes frescos e frutos do mar. Ao entardecer, quando o sol começa lentamente a se esconder no horizonte distante, o farol acende a sua luz potente e constante, orientando com precisão os pescadores de volta ao porto seguro, como faz há mais de um século.',
+        perguntas:[{texto:'O que os turistas fazem além de caminhar pelo litoral?', dica:'provam a culinária local'},{texto:'Há quanto tempo as famílias locais dependem da pesca?', dica:'há gerações'},{texto:'Por que se pode dizer que o farol é um símbolo de tradição no Cabo?', dica:'inferência — acende a luz há mais de um século, ligando passado e presente'}] },
+    ]
+  },
+  informal: {
+    label: 'Feira & Comércio', sub: 'Setor informal', ico: '🧺', badge: 'Feirante de Palavras',
+    niveis: [
+      { tipo:'lista', palavras: PALAVRAS_FEIRA },
+      { tipo:'frases', frases: [
+        'Dona Rosa vende frutas na feira.',
+        'A barraca fica perto da entrada.',
+        'As pessoas compram frutas frescas hoje.',
+        'O artesão faz potes de barro.',
+        'A feira abre bem cedo de manhã.',
+        'O cliente escolhe a fruta madura.',
+        'A vendedora troca moedas com cuidado.',
+        'O bordado enfeita a toalha de mesa.',
+        'A cerâmica é feita à mão.',
+        'O comércio local ajuda toda a vila.'
+      ]},
+      { corpo:'Dona Rosa vende frutas frescas na feira do bairro há mais de vinte anos, conhecida por todos como a rainha das frutas maduras. Ela chega bem cedo, antes do sol nascer, para montar a sua barraca colorida perto da entrada principal do mercado. Manga, banana, melancia, mamão e uva ficam bem expostos, organizados em fileiras bonitas que chamam a atenção de quem passa por ali. As pessoas caminham devagar, cheiram as frutas maduras, escolhem as melhores com cuidado e pagam sem pressa. Dona Rosa conhece quase todos os clientes pelo nome e sempre sorri, contando pequenas histórias enquanto embala as compras com muito capricho.',
+        perguntas:[{texto:'Como Dona Rosa é conhecida na feira?', dica:'a rainha das frutas maduras'},{texto:'O que Dona Rosa faz enquanto embala as compras?', dica:'conta pequenas histórias'}] },
+      { corpo:'Dona Rosa vende frutas frescas na feira do bairro há mais de vinte anos, conhecida por todos como a rainha das frutas maduras. Ela chega bem cedo, muito antes do sol nascer, para montar a sua barraca colorida perto da entrada principal do movimentado mercado municipal. Manga, banana, melancia, mamão, uva e abacaxi ficam bem expostos, organizados em fileiras bonitas que chamam a atenção de todos os clientes que passam por ali. As pessoas caminham devagar entre as barracas, cheiram as frutas maduras, escolhem as melhores com cuidado e pagam sem pressa, sempre trocando um sorriso amigável. Dona Rosa conhece quase todos os clientes pelo nome e sempre sorri, contando pequenas histórias enquanto embala as compras com muito capricho e atenção. Ao seu lado, outros feirantes vendem artesanato local, como potes de cerâmica e cestos trançados à mão.',
+        perguntas:[{texto:'O que outros feirantes vendem ao lado de Dona Rosa?', dica:'artesanato local, potes de cerâmica e cestos'},{texto:'Como as pessoas escolhem as frutas na feira?', dica:'cheiram e escolhem as melhores com cuidado'}] },
+      { corpo:'Dona Rosa vende frutas frescas na feira do bairro há mais de vinte anos, conhecida por todos como a rainha das frutas maduras. Ela chega bem cedo, muito antes do sol nascer, para montar a sua barraca colorida perto da entrada principal do movimentado mercado municipal, onde o cheiro de temperos e frutas se mistura no ar. Manga, banana, melancia, mamão, uva e abacaxi ficam bem expostos, organizados em fileiras bonitas que chamam a atenção de todos os clientes que passam por ali. As pessoas caminham devagar entre as barracas, cheiram as frutas maduras, escolhem as melhores com cuidado e pagam sem pressa, sempre trocando um sorriso amigável. Dona Rosa conhece quase todos os clientes pelo nome e sempre sorri, contando pequenas histórias enquanto embala as compras com muito capricho e atenção. Ao seu lado, outros feirantes vendem artesanato local, como potes de cerâmica e cestos trançados à mão, herança de gerações passadas. No fim do dia, quando o sol começa a se pôr, todos ajudam uns aos outros a guardar as barracas, mostrando que a feira é, acima de tudo, uma grande família.',
+        perguntas:[{texto:'O que acontece no fim do dia na feira?', dica:'todos ajudam a guardar as barracas'},{texto:'Que herança os cestos e potes de cerâmica representam?', dica:'herança de gerações passadas'},{texto:'Por que se pode dizer que a feira é como uma grande família?', dica:'inferência — todos se ajudam, se conhecem e mantêm tradições juntos'}] },
+    ]
+  },
+  industria: {
+    label: 'Porto & Indústria', sub: 'Indústria', ico: '🚢', badge: 'Estivador da Leitura',
+    niveis: [
+      { tipo:'lista', palavras: PALAVRAS_PORTO },
+      { tipo:'frases', frases: [
+        'O porto nunca para de trabalhar.',
+        'Os navios chegam cheios de carga.',
+        'O guindaste ergue caixas pesadas.',
+        'O trabalhador usa capacete e colete.',
+        'O caminhão leva a carga embora.',
+        'A fábrica produz peças todo dia.',
+        'O motor do navio faz barulho.',
+        'A segurança é muito importante aqui.',
+        'O estaleiro constrói navios grandes.',
+        'O porto de Suape é muito importante.'
+      ]},
+      { corpo:'O porto do Cabo de Santo Agostinho nunca para de trabalhar, nem de dia nem de noite, funcionando como um verdadeiro coração pulsante da economia local. Navios enormes chegam todos os dias, trazendo e levando produtos de muitos lugares diferentes do mundo. Guindastes altos e potentes erguem caixas pesadíssimas no ar com muita força e precisão, sem deixar nada cair no chão. Os trabalhadores usam capacete, colete e botas resistentes para trabalhar com segurança em meio a tanto movimento e barulho constante. Caminhões grandes levam as cargas pesadas para longe da cidade, transportando tudo que o porto recebe todos os dias.',
+        perguntas:[{texto:'Como o porto é descrito em relação à economia local?', dica:'o coração pulsante da economia'},{texto:'O que os caminhões fazem com as cargas?', dica:'levam para longe da cidade'}] },
+      { corpo:'O porto do Cabo de Santo Agostinho nunca para de trabalhar, nem de dia nem de noite, funcionando como um verdadeiro coração pulsante da economia local e regional. Navios enormes chegam todos os dias, trazendo e levando produtos de muitos lugares diferentes do mundo inteiro. Guindastes altos e potentes erguem caixas pesadíssimas no ar com muita força e precisão, sem deixar nada cair no chão. Os trabalhadores usam capacete, colete e botas resistentes para trabalhar com segurança em meio a tanto movimento e barulho constante. Caminhões grandes levam as cargas pesadas para longe da cidade, transportando tudo que o porto recebe todos os dias, sem exceção. Muitas famílias do Cabo conseguem o seu sustento graças a esse trabalho incansável, que se repete desde muito cedo até altas horas da noite.',
+        perguntas:[{texto:'Como as famílias do Cabo se beneficiam do porto?', dica:'conseguem o sustento'},{texto:'Até que horas o trabalho no porto se repete?', dica:'até altas horas da noite'}] },
+      { corpo:'O porto do Cabo de Santo Agostinho nunca para de trabalhar, nem de dia nem de noite, funcionando como um verdadeiro coração pulsante da economia local e regional. Navios enormes chegam todos os dias, trazendo e levando produtos de muitos lugares diferentes do mundo inteiro, conectando o Cabo a portos distantes. Guindastes altos e potentes erguem caixas pesadíssimas no ar com muita força e precisão, sem deixar nada cair no chão. Os trabalhadores usam capacete, colete e botas resistentes para trabalhar com segurança em meio a tanto movimento e barulho constante, seguindo regras rígidas de segurança. Caminhões grandes levam as cargas pesadas para longe da cidade, transportando tudo que o porto recebe todos os dias, sem exceção. Muitas famílias do Cabo conseguem o seu sustento graças a esse trabalho incansável, que se repete desde muito cedo até altas horas da noite. Ao longo dos anos, o porto cresceu tanto que hoje é considerado um dos mais importantes de toda a região Nordeste, atraindo empresas e gerando milhares de empregos.',
+        perguntas:[{texto:'O que o porto conecta ao Cabo?', dica:'portos distantes de todo o mundo'},{texto:'O que o porto atrai para a região?', dica:'empresas e milhares de empregos'},{texto:'Por que podemos dizer que o porto é fundamental para toda a região Nordeste, e não só para o Cabo?', dica:'inferência — é considerado um dos mais importantes de toda a região'}] },
+    ]
+  }
+};
+const ORDEM_MISSOES = ['turismo','informal','industria'];
+
+function contarPalavras(txt){ return txt.trim().split(/\s+/).filter(Boolean).length; }
+
+function defaultState(){
+  return {
+    students: [],
+    sessions: [],
+    config: {
+      thresholds: { iniciante:30, intermediario:60, fluente:90, avancado:120 },
+      baseline: { pre:49, iniciante:32, fluente:19 },
+      provasNecessarias: PROVAS_PADRAO
+    }
+  };
+}
+
+let state = null;
+const ui = {
+  tab: 'turma',
+  missao: {
+    studentId:null, tema:null,
+    stopwatchSeconds:0, stopwatchRunning:false, stopwatchHandle:null, stopwatchStartedAt:0, leituraConcluida:false,
+    manualSeconds:'', usarManual:false,
+    wordsDraft:'', respostas:{},
+    resultado:null
+  },
+  trilhaStudentId: null
+};
+
+/* ======================= STORAGE (com migração da versão anterior) ======================= */
+async function loadState(){
+  try{
+    const res = await window.storage.get(STORAGE_KEY, false);
+    if(res && res.value){
+      const parsed = JSON.parse(res.value);
+      const oldThresholds = (parsed.config && parsed.config.thresholds) || {};
+      const thresholdsMigrados = ('intermediario' in oldThresholds && 'avancado' in oldThresholds)
+        ? Object.assign({}, defaultState().config.thresholds, oldThresholds)
+        : defaultState().config.thresholds;
+      const merged = Object.assign(defaultState(), parsed, {
+        config: {
+          thresholds: thresholdsMigrados,
+          baseline: Object.assign(defaultState().config.baseline, (parsed.config && parsed.config.baseline) || {}),
+          provasNecessarias: (parsed.config && parsed.config.provasNecessarias) || PROVAS_PADRAO,
+        }
+      });
+      merged.students = (merged.students || []).map(migrarEstudante);
+      merged.sessions = (merged.sessions || []).map(migrarSessao);
+      return merged;
+    }
+  }catch(e){
+    console.log('Sem estado guardado ainda, a começar do zero.', e);
+  }
+  return defaultState();
+}
+function idxDeStringAntiga(s){
+  if(s === 'fluente') return 3;
+  if(s === 'iniciante') return 1;
+  return 0;
+}
+function migrarEstudante(s){
+  if(typeof s.nivelIndex === 'number') return s;
+  return Object.assign({}, s, { nivelIndex: idxDeStringAntiga(s.nivel), provasAvanco: 0 });
+}
+function migrarSessao(s){
+  if(typeof s.nivelIndex === 'number') return s;
+  return Object.assign({}, s, { nivelIndex: idxDeStringAntiga(s.nivelRegistado) });
+}
+async function saveState(){
+  try{
+    const result = await window.storage.set(STORAGE_KEY, JSON.stringify(state), false);
+    if(!result){ console.error('Falha ao guardar estado.'); }
+  }catch(e){
+    console.error('Erro ao guardar estado:', e);
+    showToast('⚠️ Não foi possível guardar agora. Tente novamente.');
+  }
+}
+
+async function carregarLogoSalvo(){
+  try{
+    const res = await window.storage.get(LOGO_KEY, false);
+    if(res && res.value){ aplicarLogo(res.value); return; }
+  }catch(e){ /* sem logo próprio guardado ainda */ }
+  aplicarLogo(DEFAULT_LOGO);
+}
+async function carregarLogo(evt){
+  const file = evt.target.files && evt.target.files[0];
+  if(!file) return;
+  if(file.size > 1.5*1024*1024){
+    showToast('Imagem muito grande — escolha um ficheiro até 1,5 MB.');
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = async () => {
+    const dataUrl = reader.result;
+    aplicarLogo(dataUrl);
+    try{ await window.storage.set(LOGO_KEY, dataUrl, false); }catch(e){ console.error(e); }
+    showToast('Brasão do Cabo de Santo Agostinho atualizado!');
+  };
+  reader.readAsDataURL(file);
+}
+function aplicarLogo(dataUrl){
+  const img = document.getElementById('logo-img');
+  const emoji = document.getElementById('logo-emoji');
+  img.src = dataUrl;
+  img.style.display = 'block';
+  emoji.style.display = 'none';
+}
+
+/* ======================= HELPERS ======================= */
+function uid(){ return 'id-' + Math.random().toString(36).slice(2,10) + Date.now().toString(36); }
+function getStudent(id){ return state.students.find(s => s.id === id); }
+function nivelInfo(idx){ return NIVEIS[Math.max(0, Math.min(NIVEIS.length-1, idx))]; }
+function nivelBadgeHtml(idx, opts){
+  opts = opts || {};
+  const n = nivelInfo(idx);
+  const tag = (!n.caed && opts.tag) ? '<span class="beyond-tag">além do CAED</span>' : '';
+  return `<span class="pill nivel${idx}">${n.label}${tag}</span>`;
+}
+
+function scorePrecisao(pct){ return pct >= 90 ? 2 : pct >= 70 ? 1 : 0; }
+function scoreCompreensao(pct){ return pct >= 100 ? 2 : pct >= 50 ? 1 : 0; }
+function scoreRitmo(wcpm, t){
+  if(wcpm >= t.avancado) return 4;
+  if(wcpm >= t.fluente) return 3;
+  if(wcpm >= t.intermediario) return 2;
+  if(wcpm >= t.iniciante) return 1;
+  return 0;
+}
+function nivelSugeridoIndex(wcpm, precisaoPct, compreensaoPct, thresholds){
+  const total = scoreRitmo(wcpm, thresholds) + scorePrecisao(precisaoPct) + scoreCompreensao(compreensaoPct);
+  if(total >= 8) return 4;
+  if(total >= 6) return 3;
+  if(total >= 4) return 2;
+  if(total >= 2) return 1;
+  return 0;
+}
+
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function formatDate(iso){
+  const d = new Date(iso);
+  return d.toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit', year:'numeric'});
+}
+function formatMMSS(totalSeconds){
+  const m = Math.floor(totalSeconds/60), s = totalSeconds%60;
+  return String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+}
+function showToast(msg){
+  const c = document.getElementById('toast-container');
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  c.appendChild(t);
+  setTimeout(() => { t.style.opacity = '0'; t.style.transition='opacity .3s'; setTimeout(()=>t.remove(),300); }, 3400);
+}
+
+/* ======================= TABS ======================= */
+const TABS = [
+  {id:'turma', label:'Turma', ico:'👧'},
+  {id:'missao', label:'Missão do dia', ico:'🗺️'},
+  {id:'trilhas', label:'Trilhas', ico:'🧭'},
+  {id:'painel', label:'Painel', ico:'📊'},
+  {id:'guia', label:'Guia rápido', ico:'❔'}
+];
+function renderTabs(){
+  const nav = document.getElementById('tabs');
+  nav.innerHTML = TABS.map(t => `
+    <button class="${ui.tab===t.id ? 'active':''}" onclick="setTab('${t.id}')">
+      <span class="ico">${t.ico}</span><span class="label">${t.label}</span>
+    </button>`).join('');
+}
+function setTab(id){ ui.tab = id; renderTabs(); renderContent(); }
+function renderContent(){
+  const el = document.getElementById('app-content');
+  if(ui.tab==='turma') el.innerHTML = viewTurma();
+  else if(ui.tab==='missao') el.innerHTML = viewMissao();
+  else if(ui.tab==='trilhas') el.innerHTML = viewTrilhas();
+  else if(ui.tab==='painel') el.innerHTML = viewPainel();
+  else if(ui.tab==='guia') el.innerHTML = viewGuia();
+  if(ui.tab==='missao') afterRenderMissao();
+}
+
+/* ======================= TAB: TURMA ======================= */
+function viewTurma(){
+  const cards = state.students.map(s => {
+    const trail = ORDEM_MISSOES.map(m => `<span class="${s.missoesFeitas[m] > 0 ? 'on':''}"></span>`).join('');
+    const provasTxt = (s.provasAvanco > 0 && s.nivelIndex < 4)
+      ? `<div class="provas-note">${s.provasAvanco}/${state.config.provasNecessarias} leituras para confirmar avanço</div>` : '';
+    return `
+      <div class="student-card">
+        <button class="remove" title="Remover estudante" onclick="removerEstudante('${s.id}')">✕</button>
+        <div class="name">${escapeHtml(s.nome)}</div>
+        ${nivelBadgeHtml(s.nivelIndex)}
+        <div class="mini-trail">${trail}</div>
+        ${provasTxt}
+        <div class="stats"><span>⭐ ${s.pontos} pts</span><span>${s.badges.length} medalha${s.badges.length===1?'':'s'}</span></div>
+      </div>`;
+  }).join('');
+
+  return `
+    <div class="card">
+      <div class="section-title">
+        <h2>Turma</h2>
+        <span class="muted">${state.students.length} estudante${state.students.length===1?'':'s'}</span>
+      </div>
+      <div class="row">
+        <div class="field" style="flex:2 1 240px;">
+          <label for="novo-nome">Nome do estudante</label>
+          <input type="text" id="novo-nome" placeholder="Ex.: Maria Eduarda" onkeydown="if(event.key==='Enter') adicionarEstudante()">
+        </div>
+        <div style="display:flex;align-items:flex-end;">
+          <button class="btn btn-primary" onclick="adicionarEstudante()">+ Adicionar à turma</button>
+        </div>
+      </div>
+      ${state.students.length === 0 ? `
+        <div class="empty">
+          <span class="big">🗺️</span>
+          Ainda não há estudantes na turma.<br>Adicione o primeiro nome acima para começar a trilha.
+        </div>` : `<div class="student-grid">${cards}</div>`}
+    </div>`;
+}
+async function adicionarEstudante(){
+  const input = document.getElementById('novo-nome');
+  const nome = input.value.trim();
+  if(!nome){ showToast('Escreva o nome do estudante.'); return; }
+  state.students.push({
+    id: uid(), nome, nivelIndex: 0, provasAvanco: 0, pontos: 0, badges: [],
+    missoesFeitas: {turismo:0, informal:0, industria:0}
+  });
+  await saveState();
+  renderContent();
+  showToast(`${nome} entrou na trilha! 🧭`);
+}
+async function removerEstudante(id){
+  const s = getStudent(id);
+  if(!s) return;
+  if(!confirm(`Remover ${s.nome} da turma? O histórico de leituras desta criança também será apagado.`)) return;
+  state.students = state.students.filter(s => s.id !== id);
+  state.sessions = state.sessions.filter(ses => ses.studentId !== id);
+  await saveState();
+  renderContent();
+}
+
+/* ======================= TAB: MISSÃO DO DIA ======================= */
+function viewMissao(){
+  if(state.students.length === 0){
+    return `<div class="card"><div class="empty"><span class="big">🗺️</span>Adicione estudantes na aba <strong>Turma</strong> antes de iniciar uma missão de leitura.</div></div>`;
+  }
+  const m = ui.missao;
+  if(m.resultado){ return viewResultadoMissao(); }
+
+  const studentOptions = state.students.map(s => `<option value="${s.id}" ${m.studentId===s.id?'selected':''}>${escapeHtml(s.nome)}</option>`).join('');
+  const estudanteAtual = m.studentId ? getStudent(m.studentId) : null;
+
+  const missionCards = ORDEM_MISSOES.map(key => {
+    const mi = MISSOES[key];
+    return `
+      <button class="mission-card ${m.tema===key?'selected':''}" onclick="selecionarMissao('${key}')">
+        <div class="ico">${mi.ico}</div>
+        <div class="label">${mi.label}</div>
+        <div class="sub">${mi.sub}</div>
+      </button>`;
+  }).join('');
+
+  let passageHtml = '', stopwatchHtml = '', resultHtml = '';
+
+  if(m.tema && estudanteAtual){
+    const mi = MISSOES[m.tema];
+    const nivelAtividade = nivelInfo(estudanteAtual.nivelIndex);
+    const texto = mi.niveis[estudanteAtual.nivelIndex];
+    const ehLista = texto.tipo === 'lista';
+    const ehFrases = texto.tipo === 'frases';
+    const semCompreensao = ehLista || ehFrases;
+    const totalPalavras = ehLista ? texto.palavras.length : ehFrases ? texto.frases.reduce((s,f)=>s+contarPalavras(f),0) : contarPalavras(texto.corpo);
+    const totalPerguntas = semCompreensao ? 0 : texto.perguntas.length;
+
+    if(ehLista){
+      passageHtml = `
+        <div class="passage-box">
+          <h4>${mi.ico} ${mi.label} — atividade de ${nivelAtividade.label}</h4>
+          <div class="meta">${totalPalavras} palavras do território · lista de descodificação (sem pergunta de compreensão)</div>
+          <div class="wordlist-columns">${texto.palavras.map(w => `<div class="w-item">${escapeHtml(w)}</div>`).join('')}</div>
+        </div>`;
+    } else if(ehFrases){
+      passageHtml = `
+        <div class="passage-box">
+          <h4>${mi.ico} ${mi.label} — atividade de ${nivelAtividade.label}</h4>
+          <div class="meta">${texto.frases.length} frases · ${totalPalavras} palavras no total (sem pergunta de compreensão)</div>
+          <ol class="sentence-list">
+            ${texto.frases.map(f => `<li>${escapeHtml(f)}</li>`).join('')}
+          </ol>
+        </div>`;
+    } else {
+      passageHtml = `
+        <div class="passage-box">
+          <h4>${mi.ico} ${mi.label} — atividade de ${nivelAtividade.label}</h4>
+          <div class="meta">${totalPalavras} palavras · ${texto.perguntas.length} pergunta${texto.perguntas.length===1?'':'s'} de compreensão</div>
+          <p class="text">${escapeHtml(texto.corpo)}</p>
+          <div class="question-list">
+            ${texto.perguntas.map((p,i) => `<div class="question-item"><span class="num">${i+1}.</span>${escapeHtml(p.texto)}</div>`).join('')}
+          </div>
+        </div>`;
+    }
+
+    stopwatchHtml = `
+      <div class="card" style="margin-top:16px;">
+        <div class="section-title"><h2>Cronómetro de leitura</h2></div>
+        <label style="display:flex;align-items:center;gap:8px;font-weight:500;text-transform:none;letter-spacing:0;font-size:13px;margin-bottom:10px;">
+          <input type="checkbox" id="usar-manual" ${m.usarManual?'checked':''} onchange="alternarManual()" style="width:auto;">
+          Já tenho o tempo (cronómetro próprio) — inserir manualmente em segundos
+        </label>
+        ${m.usarManual ? `
+          <div class="field" style="max-width:200px;">
+            <label for="manual-segundos">Tempo total (segundos)</label>
+            <input type="number" id="manual-segundos" min="1" value="${m.manualSeconds}" oninput="ui.missao.manualSeconds=this.value;">
+          </div>
+          <button class="btn btn-primary" onclick="concluirComTempoManual()">Continuar para o registo</button>
+        ` : `
+        <div class="stopwatch-wrap">
+          <div class="stopwatch-ring ${m.stopwatchRunning?'running':''}">
+            <span class="dot"></span>
+            <div class="num" id="stopwatch-num">${formatMMSS(m.stopwatchSeconds)}</div>
+          </div>
+          <div class="timer-actions">
+            ${!m.stopwatchRunning && !m.leituraConcluida ? `<button class="btn btn-primary" onclick="iniciarCronometro()">▶ Iniciar leitura</button>` : ''}
+            ${m.stopwatchRunning ? `<button class="btn btn-secondary" onclick="concluirLeitura()">⏹ Terminou a leitura</button>` : ''}
+            ${(m.stopwatchSeconds > 0) ? `<button class="btn btn-ghost" onclick="reiniciarCronometro()">↺ Reiniciar</button>` : ''}
+          </div>
+        </div>`}
+      </div>`;
+
+    const podeRegistar = m.leituraConcluida;
+    if(podeRegistar){
+      resultHtml = `
+        <div class="card" style="margin-top:16px;">
+          <div class="section-title"><h2>Registar resultado</h2></div>
+          <div class="field" style="max-width:260px;">
+            <label for="palavras-corretas">Palavras lidas corretamente (de ${totalPalavras})</label>
+            <input type="number" id="palavras-corretas" min="0" max="${totalPalavras}" placeholder="Ex.: ${Math.round(totalPalavras*0.8)}" value="${m.wordsDraft || ''}">
+          </div>
+          ${semCompreensao ? `<p class="muted" style="margin-top:-6px;">Esta atividade é ${ehLista?'uma lista de palavras':'uma lista de frases'} — não há pergunta de compreensão associada; a descodificação (precisão e ritmo) já é avaliada pela leitura.</p>` : `
+          <label style="margin-bottom:8px;">Perguntas de compreensão</label>
+          ${texto.perguntas.map((p,i) => `
+            <div class="qa-row">
+              <div class="q"><strong>${i+1}.</strong> ${escapeHtml(p.texto)}</div>
+              <div class="qa-toggle">
+                <button type="button" class="on-yes ${m.respostas[i]==='sim'?'active':''}" onclick="responderPergunta(${i},'sim')">✓ Acertou</button>
+                <button type="button" class="on-no ${m.respostas[i]==='nao'?'active':''}" onclick="responderPergunta(${i},'nao')">✗ Errou</button>
+              </div>
+            </div>`).join('')}`}
+          <div id="sugestao-area"></div>
+          <button class="btn btn-primary full" style="margin-top:16px;" onclick="registarLeitura()">Guardar leitura na trilha</button>
+        </div>`;
+    }
+  }
+
+  return `
+    <div class="card">
+      <div class="section-title"><h2>Missão do dia</h2><span class="muted">leva ~3 a 5 minutos por estudante</span></div>
+      <div class="field">
+        <label for="select-aluno">Estudante</label>
+        <select id="select-aluno" onchange="selecionarEstudanteMissao(this.value)">
+          <option value="">Escolha um estudante&hellip;</option>
+          ${studentOptions}
+        </select>
+      </div>
+      ${estudanteAtual ? `<div style="margin:-6px 0 14px;">Nível atual: ${nivelBadgeHtml(estudanteAtual.nivelIndex)} <span class="muted">— a atividade de hoje será calibrada para este nível</span></div>` : ''}
+      ${m.studentId ? `
+        <div class="field">
+          <label>Missão territorial</label>
+          <div class="mission-grid">${missionCards}</div>
+        </div>` : '<div class="muted">Escolha um estudante para ver as missões disponíveis.</div>'}
+      ${passageHtml}
+    </div>
+    ${stopwatchHtml}
+    ${resultHtml}
+  `;
+}
+
+function viewResultadoMissao(){
+  const r = ui.missao.resultado;
+  const student = getStudent(r.studentId);
+  const nomeClasse = r.evento === 'subiu' ? 'subiu' : r.evento === 'confirmando' ? 'confirmando' : 'mantido';
+  const t = state.config.provasNecessarias;
+  const metricas = r.semCompreensao
+    ? `${r.wcpm} ppm, ${r.precisaoPct}% de precisão`
+    : `${r.wcpm} ppm, ${r.precisaoPct}% de precisão, ${r.compreensaoPct}% de compreensão`;
+
+  let corpo = '';
+  if(r.evento === 'subiu'){
+    corpo = `
+      <h3>🎉 Nível confirmado!</h3>
+      <p>${escapeHtml(student.nome)} avançou de ${nivelInfo(r.nivelAntes).label} para ${nivelBadgeHtml(r.nivelDepois)}.</p>
+      <p>Esta leitura indicou ${nivelInfo(r.nivelSugerido).label} (${metricas}) — e já é a ${t}.ª leitura consistente neste patamar.</p>`;
+  } else if(r.evento === 'confirmando'){
+    const dots = Array.from({length:t}, (_,i) => `<span class="${i < r.provasDepois ? 'on':''}"></span>`).join('');
+    corpo = `
+      <h3>🔎 A confirmar o avanço</h3>
+      <p>Esta leitura indicou ${nivelInfo(r.nivelSugerido).label} (${metricas}), acima do nível oficial atual (${nivelInfo(r.nivelAntes).label}).</p>
+      <p>Progresso de confirmação: <span class="gate-dots">${dots}</span> (${r.provasDepois}/${t})</p>
+      <p>O nível oficial só muda quando a confirmação estiver completa — a criança continua a praticar no nível atual até lá.</p>`;
+  } else {
+    corpo = `
+      <h3>✅ Leitura registada</h3>
+      <p>Esta leitura indicou ${nivelInfo(r.nivelSugerido).label} (${metricas}). O nível oficial mantém-se em ${nivelBadgeHtml(r.nivelAntes)}.</p>
+      <p>Sem penalização — a criança continua na atividade deste nível até estar pronta para avançar.</p>`;
+  }
+
+  const badgesHtml = r.badgesNovas.length
+    ? `<p><strong>Novas medalhas:</strong> ${r.badgesNovas.map(b=>'🏅 '+escapeHtml(b)).join(', ')}</p>` : '';
+
+  return `
+    <div class="card">
+      <div class="result-panel ${nomeClasse}">
+        ${corpo}
+        ${badgesHtml}
+        <p><strong>Pontos ganhos:</strong> +${r.pontosGanhos}</p>
+      </div>
+      <div class="row" style="margin-top:16px;">
+        <button class="btn btn-primary" onclick="novaLeituraMesmoAluno()">Registar outra leitura — ${escapeHtml(student.nome)}</button>
+        <button class="btn btn-ghost" onclick="novaLeituraOutroAluno()">Escolher outro estudante</button>
+      </div>
+    </div>`;
+}
+
+function afterRenderMissao(){ atualizarSugestao(); }
+
+function selecionarEstudanteMissao(id){
+  ui.missao.studentId = id || null;
+  ui.missao.tema = null;
+  resetarLeituraEstado();
+  renderContent();
+}
+function selecionarMissao(key){
+  ui.missao.tema = key;
+  resetarLeituraEstado();
+  renderContent();
+}
+function resetarLeituraEstado(){
+  clearInterval(ui.missao.stopwatchHandle);
+  ui.missao.stopwatchSeconds = 0;
+  ui.missao.stopwatchRunning = false;
+  ui.missao.leituraConcluida = false;
+  ui.missao.usarManual = false;
+  ui.missao.manualSeconds = '';
+  ui.missao.wordsDraft = '';
+  ui.missao.respostas = {};
+}
+function novaLeituraMesmoAluno(){
+  const sid = ui.missao.resultado.studentId;
+  ui.missao.resultado = null;
+  ui.missao.studentId = sid;
+  ui.missao.tema = null;
+  resetarLeituraEstado();
+  renderContent();
+}
+function novaLeituraOutroAluno(){
+  ui.missao.resultado = null;
+  ui.missao.studentId = null;
+  ui.missao.tema = null;
+  resetarLeituraEstado();
+  renderContent();
+}
+function alternarManual(){
+  ui.missao.usarManual = document.getElementById('usar-manual').checked;
+  renderContent();
+}
+function concluirComTempoManual(){
+  const v = parseInt(ui.missao.manualSeconds, 10);
+  if(isNaN(v) || v <= 0){ showToast('Indique o tempo em segundos.'); return; }
+  ui.missao.stopwatchSeconds = v;
+  ui.missao.leituraConcluida = true;
+  renderContent();
+}
+function iniciarCronometro(){
+  ui.missao.stopwatchRunning = true;
+  ui.missao.stopwatchStartedAt = Date.now() - ui.missao.stopwatchSeconds*1000;
+  renderContent();
+  ui.missao.stopwatchHandle = setInterval(() => {
+    ui.missao.stopwatchSeconds = Math.floor((Date.now() - ui.missao.stopwatchStartedAt)/1000);
+    const num = document.getElementById('stopwatch-num');
+    if(num) num.textContent = formatMMSS(ui.missao.stopwatchSeconds);
+  }, 250);
+}
+function concluirLeitura(){
+  clearInterval(ui.missao.stopwatchHandle);
+  ui.missao.stopwatchRunning = false;
+  ui.missao.leituraConcluida = true;
+  if(ui.missao.stopwatchSeconds < 1) ui.missao.stopwatchSeconds = 1;
+  renderContent();
+}
+function reiniciarCronometro(){
+  clearInterval(ui.missao.stopwatchHandle);
+  ui.missao.stopwatchSeconds = 0;
+  ui.missao.stopwatchRunning = false;
+  ui.missao.leituraConcluida = false;
+  renderContent();
+}
+function responderPergunta(i, val){
+  ui.missao.respostas[i] = val;
+  renderContent();
+}
+
+function atualizarSugestao(){
+  const area = document.getElementById('sugestao-area');
+  const input = document.getElementById('palavras-corretas');
+  if(!area || !input) return;
+  const render = () => {
+    const w = parseInt(input.value, 10);
+    const m = ui.missao;
+    const student = m.studentId ? getStudent(m.studentId) : null;
+    const mi = m.tema ? MISSOES[m.tema] : null;
+    const texto = (mi && student) ? mi.niveis[student.nivelIndex] : null;
+    if(isNaN(w) || w < 0 || !texto){ area.innerHTML=''; return; }
+    const ehLista = texto.tipo === 'lista';
+    const ehFrases = texto.tipo === 'frases';
+    const semCompreensao = ehLista || ehFrases;
+    const totalPalavras = ehLista ? texto.palavras.length : ehFrases ? texto.frases.reduce((s,f)=>s+contarPalavras(f),0) : contarPalavras(texto.corpo);
+    const totalPerguntas = semCompreensao ? 0 : texto.perguntas.length;
+    const respondidas = Object.keys(m.respostas).length;
+    if(!semCompreensao && respondidas < totalPerguntas){
+      area.innerHTML = `<div class="suggestion-box"><span class="muted">Responda a todas as ${totalPerguntas} pergunta${totalPerguntas===1?'':'s'} para ver a sugestão de nível.</span></div>`;
+      return;
+    }
+    const corretas = semCompreensao ? 0 : Object.values(m.respostas).filter(v => v === 'sim').length;
+    const precisaoPct = Math.round((Math.min(w,totalPalavras)/totalPalavras)*100);
+    const compreensaoPct = semCompreensao ? 100 : Math.round((corretas/totalPerguntas)*100);
+    const wcpm = Math.round((Math.min(w,totalPalavras) / m.stopwatchSeconds) * 60);
+    const idxSugerido = nivelSugeridoIndex(wcpm, precisaoPct, compreensaoPct, state.config.thresholds);
+
+    let gateNote = '';
+    if(student){
+      const t = state.config.provasNecessarias;
+      if(idxSugerido > student.nivelIndex){
+        const provasSimuladas = Math.min(student.provasAvanco + 1, t);
+        const dots = Array.from({length:t}, (_,i) => `<span class="${i < provasSimuladas ? 'on':''}"></span>`).join('');
+        gateNote = `<div class="gate-note">Acima do nível oficial atual (${nivelInfo(student.nivelIndex).label}). Progresso de confirmação se guardar agora: <span class="gate-dots">${dots}</span> (${provasSimuladas}/${t})</div>`;
+      } else {
+        gateNote = `<div class="gate-note">No nível oficial atual (${nivelInfo(student.nivelIndex).label}) ou abaixo — não altera o registo.</div>`;
+      }
+    }
+    area.innerHTML = `
+      <div class="suggestion-box">
+        <div class="metrics-row">
+          <div class="metric-chip"><div class="val">${wcpm}</div><div class="lbl">ppm</div></div>
+          <div class="metric-chip"><div class="val">${precisaoPct}%</div><div class="lbl">precisão</div></div>
+          <div class="metric-chip"><div class="val">${semCompreensao?'—':compreensaoPct+'%'}</div><div class="lbl">compreensão</div></div>
+        </div>
+        <div style="margin-top:10px;">Esta leitura indica: ${nivelBadgeHtml(idxSugerido, {tag:true})}</div>
+        ${gateNote}
+      </div>`;
+  };
+  input.oninput = () => { ui.missao.wordsDraft = input.value; render(); };
+  render();
+}
+
+async function registarLeitura(){
+  const m = ui.missao;
+  const student = getStudent(m.studentId);
+  if(!student){ showToast('Escolha um estudante.'); return; }
+  if(!m.tema){ showToast('Escolha uma missão territorial.'); return; }
+  const mi = MISSOES[m.tema];
+  const texto = mi.niveis[student.nivelIndex];
+  const ehLista = texto.tipo === 'lista';
+  const ehFrases = texto.tipo === 'frases';
+  const semCompreensao = ehLista || ehFrases;
+  const totalPalavras = ehLista ? texto.palavras.length : ehFrases ? texto.frases.reduce((s,f)=>s+contarPalavras(f),0) : contarPalavras(texto.corpo);
+  const totalPerguntas = semCompreensao ? 0 : texto.perguntas.length;
+
+  const wInput = document.getElementById('palavras-corretas');
+  const w = parseInt(wInput ? wInput.value : '', 10);
+  if(isNaN(w) || w < 0){ showToast('Indique o número de palavras lidas corretamente.'); return; }
+  if(!semCompreensao && Object.keys(m.respostas).length < totalPerguntas){ showToast('Responda a todas as perguntas de compreensão.'); return; }
+
+  const corretas = semCompreensao ? 0 : Object.values(m.respostas).filter(v => v === 'sim').length;
+  const precisaoPct = Math.round((Math.min(w,totalPalavras)/totalPalavras)*100);
+  const compreensaoPct = semCompreensao ? 100 : Math.round((corretas/totalPerguntas)*100);
+  const wcpm = Math.round((Math.min(w,totalPalavras) / m.stopwatchSeconds) * 60);
+  const idxSugerido = nivelSugeridoIndex(wcpm, precisaoPct, compreensaoPct, state.config.thresholds);
+
+  const idxAntes = student.nivelIndex;
+  const necessarias = state.config.provasNecessarias;
+  let evento;
+  if(idxSugerido > idxAntes){
+    student.provasAvanco += 1;
+    if(student.provasAvanco >= necessarias){
+      student.nivelIndex = Math.min(4, idxAntes + 1);
+      student.provasAvanco = 0;
+      evento = 'subiu';
+    } else { evento = 'confirmando'; }
+  } else {
+    student.provasAvanco = 0;
+    evento = 'mantido';
+  }
+
+  let pontos = 10;
+  if(precisaoPct >= 90) pontos += 5;
+  if(!semCompreensao && compreensaoPct === 100) pontos += 5;
+  student.pontos += pontos;
+  student.missoesFeitas[m.tema] = (student.missoesFeitas[m.tema] || 0) + 1;
+
+  state.sessions.unshift({
+    id: uid(), studentId: student.id, data: new Date().toISOString(),
+    missao: m.tema, wcpm, precisaoPct, compreensaoPct, nivelIndex: idxSugerido, semCompreensao,
+  });
+
+  const badgesNovas = [];
+  if(!student.badges.includes(mi.badge)){ student.badges.push(mi.badge); badgesNovas.push(mi.badge); }
+  const todasFeitas = ORDEM_MISSOES.every(k => student.missoesFeitas[k] > 0);
+  if(todasFeitas && !student.badges.includes('Explorador do Cabo')){
+    student.badges.push('Explorador do Cabo'); badgesNovas.push('Explorador do Cabo');
+  }
+  if(student.nivelIndex === 4 && todasFeitas && !student.badges.includes('Leitor Crítico do Território')){
+    student.badges.push('Leitor Crítico do Território'); badgesNovas.push('Leitor Crítico do Território');
+  }
+
+  ui.missao.resultado = {
+    studentId: student.id, evento, nivelAntes: idxAntes, nivelDepois: student.nivelIndex,
+    nivelSugerido: idxSugerido, provasAntes: student.provasAvanco, provasDepois: student.provasAvanco,
+    wcpm, precisaoPct, compreensaoPct, pontosGanhos: pontos, badgesNovas, semCompreensao,
+  };
+
+  await saveState();
+  if(evento === 'subiu') showToast(`🎉 ${student.nome} avançou para ${nivelInfo(student.nivelIndex).label}!`);
+  else if(evento === 'confirmando') showToast(`Leitura registada — a confirmar avanço (${student.provasAvanco}/${necessarias}).`);
+  else showToast(`Leitura registada: +${pontos} pontos para ${student.nome}.`);
+  badgesNovas.forEach(b => showToast(`🏅 Medalha desbloqueada: ${b}!`));
+
+  renderContent();
+}
+
+/* ======================= TAB: TRILHAS ======================= */
+function viewTrilhas(){
+  if(state.students.length === 0){
+    return `<div class="card"><div class="empty"><span class="big">🧭</span>Adicione estudantes na aba <strong>Turma</strong> para ver as trilhas.</div></div>`;
+  }
+  if(!ui.trilhaStudentId || !getStudent(ui.trilhaStudentId)){ ui.trilhaStudentId = state.students[0].id; }
+  const s = getStudent(ui.trilhaStudentId);
+  const options = state.students.map(st => `<option value="${st.id}" ${st.id===s.id?'selected':''}>${escapeHtml(st.nome)}</option>`).join('');
+  const t = state.config.provasNecessarias;
+
+  const nX = [70, 250, 430, 610, 720], nY = 78;
+  let ladderNodes = '';
+  for(let i=0;i<5;i++){
+    const passed = i < s.nivelIndex, current = i === s.nivelIndex, future = i > s.nivelIndex;
+    const fillColor = passed ? 'var(--leaf)' : current ? 'var(--coral)' : '#EEF3F8';
+    const strokeColor = passed ? 'var(--leaf)' : current ? 'var(--coral)' : 'var(--line)';
+    const r = current ? 26 : 20;
+    ladderNodes += `
+      <g transform="translate(${nX[i]}, ${nY})">
+        <circle r="${r}" fill="${fillColor}" stroke="${strokeColor}" stroke-width="2"></circle>
+        <text text-anchor="middle" dy="6" font-size="${current?15:12}" fill="${passed||current?'#fff':'#9aa3af'}" font-family="Work Sans, sans-serif" font-weight="700">${passed?'✓':(i+1)}</text>
+        <text text-anchor="middle" y="${r+18}" font-size="11.5" font-family="Work Sans, sans-serif" fill="${future?'#9aa3af':'var(--sky-dark)'}" font-weight="${current?'700':'500'}">${NIVEIS[i].label}</text>
+        ${!NIVEIS[i].caed ? `<text text-anchor="middle" y="${r+34}" font-size="9.5" font-family="Work Sans, sans-serif" fill="#BE185D" font-weight="700">além do CAED</text>` : ''}
+      </g>`;
+  }
+  const pathD = `M ${nX[0]} ${nY} C ${nX[0]+50} ${nY-40}, ${nX[1]-50} ${nY+40}, ${nX[1]} ${nY} S ${nX[2]-50} ${nY-40}, ${nX[2]} ${nY} S ${nX[3]-50} ${nY+40}, ${nX[3]} ${nY} S ${nX[4]-30} ${nY-30}, ${nX[4]} ${nY}`;
+
+  let gateInfo = '';
+  if(s.nivelIndex < 4){
+    const dots = Array.from({length:t}, (_,i) => `<span class="${i < s.provasAvanco ? 'on':''}"></span>`).join('');
+    gateInfo = `<p class="muted" style="margin-top:14px;">Para avançar a ${nivelInfo(s.nivelIndex+1).label}: <span class="gate-dots">${dots}</span> (${s.provasAvanco}/${t} leituras consistentes)</p>`;
+  } else {
+    gateInfo = `<p class="muted" style="margin-top:14px;">🌟 Nível máximo desta escala atingido.</p>`;
+  }
+
+  const checkpoints = [
+    {label:'Início', done:true, ico:'🚩'},
+    {label:'Farol', done:s.missoesFeitas.turismo>0, ico:'🏖️'},
+    {label:'Feira', done:s.missoesFeitas.informal>0, ico:'🧺'},
+    {label:'Porto', done:s.missoesFeitas.industria>0, ico:'🚢'},
+    {label:'Concluído', done:ORDEM_MISSOES.every(k=>s.missoesFeitas[k]>0), ico:'🏁'},
+  ];
+  const mX = [60, 225, 390, 555, 700], mY = 78;
+  const mPathD = `M ${mX[0]} ${mY} C ${mX[0]+60} ${mY-50}, ${mX[1]-60} ${mY+50}, ${mX[1]} ${mY} S ${mX[2]-60} ${mY-50}, ${mX[2]} ${mY} S ${mX[3]-60} ${mY+50}, ${mX[3]} ${mY} S ${mX[4]-40} ${mY-40}, ${mX[4]} ${mY}`;
+  const mNodes = checkpoints.map((c,i) => `
+    <g transform="translate(${mX[i]}, ${mY})">
+      <circle r="22" fill="${c.done ? 'var(--sun)' : '#EEF3F8'}" stroke="${c.done ? 'var(--coral)' : 'var(--line)'}" stroke-width="2"></circle>
+      <text text-anchor="middle" dy="7" font-size="18">${c.ico}</text>
+      <text text-anchor="middle" y="42" font-size="12" font-family="Work Sans, sans-serif" fill="${c.done ? 'var(--sky-dark)':'#9aa3af'}" font-weight="${c.done?'700':'500'}">${c.label}</text>
+    </g>`).join('');
+
+  const badgeChips = s.badges.length ? s.badges.map(b => `<div class="badge-chip"><span class="ico">🏅</span>${escapeHtml(b)}</div>`).join('') : '<span class="muted">Ainda sem medalhas — complete a primeira missão!</span>';
+
+  const sessoesAluno = state.sessions.filter(se => se.studentId === s.id).slice(0,6);
+  const historico = sessoesAluno.length ? `
+    <table class="sessions">
+      <thead><tr><th>Data</th><th>Missão</th><th>PPM</th><th>Precisão</th><th>Compreensão</th><th>Nível indicado</th></tr></thead>
+      <tbody>
+        ${sessoesAluno.map(se => `<tr><td>${formatDate(se.data)}</td><td>${MISSOES[se.missao].ico} ${MISSOES[se.missao].label}</td><td>${se.wcpm}</td><td>${se.precisaoPct}%</td><td>${se.semCompreensao ? '—' : se.compreensaoPct+'%'}</td><td>${nivelBadgeHtml(se.nivelIndex)}</td></tr>`).join('')}
+      </tbody>
+    </table>` : '<p class="muted">Sem leituras registadas ainda.</p>';
+
+  const nivelOptions = NIVEIS.map((n,i) => `<option value="${i}" ${i===s.nivelIndex?'selected':''}>${n.label}</option>`).join('');
+
+  return `
+    <div class="card">
+      <div class="section-title">
+        <h2>Escada de fluência</h2>
+        <select id="select-trilha-aluno" style="max-width:220px;" onchange="ui.trilhaStudentId=this.value; renderContent();">${options}</select>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+        ${nivelBadgeHtml(s.nivelIndex, {tag:true})}
+        <span class="muted">⭐ ${s.pontos} pontos</span>
+      </div>
+      <div class="ladder-wrap">
+        <svg width="780" height="150" viewBox="0 0 780 150" style="min-width:600px;">
+          <path d="${pathD}" fill="none" stroke="#DCE6EF" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"></path>
+          ${ladderNodes}
+        </svg>
+      </div>
+      ${gateInfo}
+      <div class="override-row">
+        <label style="margin:0;text-transform:none;font-size:13px;font-weight:600;color:var(--ink-soft);">Ajustar nível manualmente:</label>
+        <select id="override-nivel">${nivelOptions}</select>
+        <button class="btn btn-ghost" onclick="ajustarNivelManual('${s.id}')">Aplicar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:15px;margin:0 0 6px;">Trilha de missões territoriais</h3>
+      <p class="muted" style="margin-top:0;">Regista quais territórios já foram explorados — independente do nível de leitura.</p>
+      <div class="trail-svg-wrap">
+        <svg width="720" height="150" viewBox="0 0 720 150" style="min-width:560px;">
+          <path d="${mPathD}" fill="none" stroke="#DCE6EF" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"></path>
+          ${mNodes}
+        </svg>
+      </div>
+      <h3 style="font-size:15px;margin:18px 0 0;">Medalhas</h3>
+      <div class="badge-row">${badgeChips}</div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-size:15px;margin:0 0 6px;">Histórico recente</h3>
+      ${historico}
+    </div>
+  `;
+}
+async function ajustarNivelManual(studentId){
+  const s = getStudent(studentId);
+  const sel = document.getElementById('override-nivel');
+  if(!s || !sel) return;
+  const novo = parseInt(sel.value, 10);
+  if(novo === s.nivelIndex) return;
+  s.nivelIndex = novo;
+  s.provasAvanco = 0;
+  await saveState();
+  renderContent();
+  showToast(`Nível de ${s.nome} ajustado manualmente para ${nivelInfo(novo).label}.`);
+}
+
+/* ======================= TAB: PAINEL ======================= */
+function viewPainel(){
+  const total = state.students.length;
+  const counts = [0,0,0,0,0];
+  state.students.forEach(s => counts[s.nivelIndex]++);
+  const maxCount = Math.max(1, ...counts);
+  const barColors = ['var(--n0-fg)','var(--n1-fg)','var(--n2-fg)','var(--n3-fg)','var(--n4-fg)'];
+  const barBg = ['var(--n0-bg)','var(--n1-bg)','var(--n2-bg)','var(--n3-bg)','var(--n4-bg)'];
+
+  const chartH = 190, chartW = 560, barW = 64, gap = 40;
+  let bars = '';
+  for(let i=0;i<5;i++){
+    const x = 30 + i*(barW+gap);
+    const h = Math.round((counts[i]/maxCount) * (chartH-70));
+    const y = chartH - 40 - h;
+    bars += `
+      <g>
+        <rect x="${x}" y="${chartH-40}" width="${barW}" height="6" rx="3" fill="${barBg[i]}"></rect>
+        <rect x="${x}" y="${y}" width="${barW}" height="${Math.max(h,6)}" rx="10" fill="${barColors[i]}"></rect>
+        <text x="${x+barW/2}" y="${y-10}" text-anchor="middle" font-size="19" font-family="Baloo 2, sans-serif" font-weight="700" fill="var(--sky-dark)">${counts[i]}</text>
+        <text x="${x+barW/2}" y="${chartH-16}" text-anchor="middle" font-size="10.5" font-family="Work Sans, sans-serif" fill="var(--ink-soft)" font-weight="700">${NIVEIS[i].label}</text>
+        ${!NIVEIS[i].caed ? `<text x="${x+barW/2}" y="${chartH-4}" text-anchor="middle" font-size="8.5" font-family="Work Sans, sans-serif" fill="#BE185D" font-weight="700">além do CAED</text>` : ''}
+      </g>`;
+  }
+
+  const pctCaed = k => total ? Math.round((counts[k]/total)*100) : 0;
+  const baseline = state.config.baseline;
+  const bar = (label, value, color) => `
+    <div class="bar-row">
+      <div class="label">${label}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${value}%;background:${color};"></div></div>
+      <div class="pct">${value}%</div>
+    </div>`;
+
+  const sessoes = state.sessions.slice(0,12);
+  const tabela = sessoes.length ? `
+    <table class="sessions">
+      <thead><tr><th>Data</th><th>Estudante</th><th>Missão</th><th>PPM</th><th>Nível indicado</th></tr></thead>
+      <tbody>
+        ${sessoes.map(se => {
+          const st = getStudent(se.studentId);
+          return `<tr><td>${formatDate(se.data)}</td><td>${st?escapeHtml(st.nome):'—'}</td><td>${MISSOES[se.missao].ico} ${MISSOES[se.missao].label}</td><td>${se.wcpm}</td><td>${nivelBadgeHtml(se.nivelIndex)}</td></tr>`;
+        }).join('')}
+      </tbody>
+    </table>` : '<p class="muted">Ainda sem leituras registadas.</p>';
+
+  return `
+    <div class="card">
+      <div class="section-title">
+        <h2>Painel da turma</h2>
+        <button class="btn btn-ghost no-print" onclick="window.print()">🖨️ Imprimir relatório</button>
+      </div>
+      <p class="muted">${total} estudante${total===1?'':'s'} · quantos alunos estão em cada nível de leitura</p>
+      <div class="chart-wrap">
+        <svg width="${chartW}" height="${chartH}" viewBox="0 0 ${chartW} ${chartH}" style="min-width:520px;">${bars}</svg>
+      </div>
+      <div class="callout">Os níveis <strong>Intermediário</strong> e <strong>Avançado</strong> são uma extensão própria desta ferramenta — vão além dos três níveis medidos pela Avaliação de Fluência Somativa (CAED). Só chegam a estes patamares os estudantes com pontuação alta simultânea em ritmo, precisão e compreensão.</div>
+
+      <h3 style="font-size:14px;margin:18px 0 6px;">Comparação com o diagnóstico CAED (3 níveis)</h3>
+      ${bar('Pré-leitor', pctCaed(0), 'var(--n0-fg)')}
+      ${bar('Leitor iniciante', pctCaed(1), 'var(--n1-fg)')}
+      ${bar('Leitor fluente ou acima', total ? Math.round(((counts[2]+counts[3]+counts[4])/total)*100) : 0, 'var(--n3-fg)')}
+      <p class="compare-note">Diagnóstico de referência: Pré-leitor ${baseline.pre}% · Iniciante ${baseline.iniciante}% · Fluente ${baseline.fluente}% — ajustável em "Guia rápido".</p>
+    </div>
+    <div class="card">
+      <h3 style="font-size:15px;margin:0 0 6px;">Leituras recentes (todas as crianças)</h3>
+      ${tabela}
+    </div>
+  `;
+}
+
+/* ======================= TAB: GUIA ======================= */
+function viewGuia(){
+  const t = state.config.thresholds;
+  const b = state.config.baseline;
+  const pv = state.config.provasNecessarias;
+
+  const levelBoxes = NIVEIS.map((n,i) => `
+    <div class="box">
+      <h4>${nivelBadgeHtml(i)}</h4>
+      <p>${n.desc}</p>
+      <div class="specs">Texto: <b>${n.alvoPalavras}</b> · Perguntas: <b>${n.perguntas}</b></div>
+    </div>`).join('');
+
+  return `
+    <div class="card">
+      <h2 style="margin-top:0;">Como usar no dia a dia</h2>
+      <ol class="guide-steps">
+        <li>Na aba <strong>Turma</strong>, adicione os nomes dos estudantes uma única vez no início do ano.</li>
+        <li>Em poucos minutos por criança, vá à aba <strong>Missão do dia</strong>: escolha o estudante e uma das três missões territoriais. O texto e as perguntas já vêm calibrados para o nível atual da criança.</li>
+        <li>Inicie o cronómetro quando a criança começar a ler em voz alta e pare quando terminar (ou insira o tempo manualmente, se preferir usar outro cronómetro).</li>
+        <li>Conte as palavras lidas corretamente e marque se cada pergunta de compreensão foi acertada.</li>
+        <li>Guarde — o sistema calcula ppm, precisão e compreensão automaticamente, mas <strong>só confirma o avanço de nível oficial após ${pv} leituras consistentes</strong> no novo patamar.</li>
+        <li>Consulte a aba <strong>Trilhas</strong> para acompanhar a escada de fluência de cada estudante e o <strong>Painel</strong> para ver os gráficos da turma toda.</li>
+      </ol>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">Os cinco níveis e as atividades de cada um</h2>
+      <p class="muted">Pré-leitor, Leitor iniciante e Leitor fluente correspondem à escala usada pelo CAED. Leitor intermediário e Leitor avançado são uma extensão própria desta ferramenta. O texto e o número de perguntas crescem junto com o nível — a criança só recebe a atividade mais exigente depois de confirmar que está pronta.</p>
+      <div class="level-def">${levelBoxes}</div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">Como o nível é calculado</h2>
+      <p class="muted">Cada leitura gera três medidas objetivas: <strong>Ritmo</strong> (palavras corretas ÷ tempo real em segundos × 60 = ppm), <strong>Precisão</strong> (palavras corretas ÷ total de palavras do texto) e <strong>Compreensão</strong> (perguntas certas ÷ total de perguntas). Cada medida vira pontos (Ritmo 0–4, Precisão 0–2, Compreensão 0–2) somando 0 a 8.</p>
+      <div class="score-map">
+        <div class="score-chip" style="background:var(--n0-bg);color:var(--n0-fg);"><div class="pts">0–1</div><div class="lbl">Pré-leitor</div></div>
+        <div class="score-chip" style="background:var(--n1-bg);color:var(--n1-fg);"><div class="pts">2–3</div><div class="lbl">Iniciante</div></div>
+        <div class="score-chip" style="background:var(--n2-bg);color:var(--n2-fg);"><div class="pts">4–5</div><div class="lbl">Intermediário</div></div>
+        <div class="score-chip" style="background:var(--n3-bg);color:var(--n3-fg);"><div class="pts">6–7</div><div class="lbl">Fluente</div></div>
+        <div class="score-chip" style="background:var(--n4-bg);color:var(--n4-fg);"><div class="pts">8</div><div class="lbl">Avançado</div></div>
+      </div>
+      <div class="rubric-note" style="margin-top:16px;">
+        <strong>Por que só sobe com ${pv} leituras seguidas:</strong> uma leitura isolada pode ser um dia excecionalmente bom ou mau. Exigir confirmação evita que o nível oficial "salte" com base num único momento. O professor pode sempre ajustar manualmente na aba Trilhas, se o seu julgamento profissional indicar outra coisa.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">Rubrica de referência</h2>
+      <p class="muted">Descreve o que observar em cada dimensão, independentemente do nível calculado automaticamente.</p>
+      <div class="rubric-wrap">
+        <table class="rubric">
+          <thead><tr><th>Dimensão</th><th>Pré-leitor</th><th>Leitor iniciante</th><th>Leitor fluente ou acima</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="dim">Precisão</td>
+              <td>Confunde letras/sílabas com frequência; muitos erros de decodificação.</td>
+              <td>Decodifica a maioria das palavras, mas hesita nas mais longas ou novas.</td>
+              <td>Lê quase todas as palavras corretamente; autocorrige-se com naturalidade.</td>
+            </tr>
+            <tr>
+              <td class="dim">Ritmo</td>
+              <td>Leitura silabada, lenta, palavra a palavra. Indicativo: &lt; ${t.iniciante} ppm.</td>
+              <td>Lê em pequenos grupos de palavras, com pausas frequentes. Indicativo: ${t.iniciante}–${t.intermediario-1} ppm.</td>
+              <td>Lê em frases com ritmo natural. Indicativo: ≥ ${t.fluente} ppm (≥ ${t.avancado} ppm para Avançado).</td>
+            </tr>
+            <tr>
+              <td class="dim">Compreensão</td>
+              <td>Não responde às perguntas sobre o texto, mesmo com apoio.</td>
+              <td>Responde parcialmente, normalmente com pistas do professor.</td>
+              <td>Responde de forma autónoma e adequada, incluindo perguntas inferenciais.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">Alinhamento com a BNCC e o CAED</h2>
+      <p class="muted">Esta ferramenta apoia diretamente habilidades já previstas na Base Nacional Comum Curricular para o 2.º ano e dialoga com a metodologia do CAED.</p>
+      <div class="bncc-box">
+        <span class="bncc-tag">EF12LP01</span>
+        <p><strong>Decodificação/Fluência de leitura (1.º e 2.º anos):</strong> "Ler palavras novas com precisão na decodificação, no caso de palavras de uso frequente, ler globalmente, por memorização." — corresponde diretamente às dimensões de Precisão e Ritmo registadas em cada missão.</p>
+      </div>
+      <div class="bncc-box">
+        <span class="bncc-tag">EF15LP03</span>
+        <p><strong>Localizar informações explícitas em textos (1.º ao 5.º ano):</strong> corresponde às perguntas de compreensão literal presentes em todos os níveis.</p>
+      </div>
+      <div class="bncc-box">
+        <span class="bncc-tag">EF15LP02 · EF15LP04</span>
+        <p><strong>Confirmar inferências e identificar efeitos de sentido:</strong> corresponde às perguntas inferenciais incluídas nos textos dos níveis Intermediário, Fluente e Avançado.</p>
+      </div>
+      <div class="rubric-note">
+        <strong>CAED:</strong> os três níveis Pré-leitor, Iniciante e Fluente mantêm a mesma nomenclatura da Avaliação de Fluência Somativa aplicada pela rede municipal, permitindo comparar diretamente os resultados do RED com o diagnóstico oficial no Painel.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">Ajustar valores de referência</h2>
+      <p class="muted">Estes números são um ponto de partida editável — calibre-os de acordo com o seu próprio sistema de avaliação (ex.: CAED) e com a fase do ano letivo.</p>
+      <div class="row">
+        <div class="field"><label for="cfg-iniciante">ppm mínimas — Leitor iniciante</label><input type="number" id="cfg-iniciante" value="${t.iniciante}" min="0"></div>
+        <div class="field"><label for="cfg-intermediario">ppm mínimas — Leitor intermediário</label><input type="number" id="cfg-intermediario" value="${t.intermediario}" min="0"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="cfg-fluente">ppm mínimas — Leitor fluente</label><input type="number" id="cfg-fluente" value="${t.fluente}" min="0"></div>
+        <div class="field"><label for="cfg-avancado">ppm mínimas — Leitor avançado</label><input type="number" id="cfg-avancado" value="${t.avancado}" min="0"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="cfg-provas">Leituras consistentes para confirmar avanço</label><input type="number" id="cfg-provas" value="${pv}" min="1" max="5"></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="cfg-base-pre">Diagnóstico CAED — % Pré-leitor</label><input type="number" id="cfg-base-pre" value="${b.pre}" min="0" max="100"></div>
+        <div class="field"><label for="cfg-base-ini">Diagnóstico CAED — % Iniciante</label><input type="number" id="cfg-base-ini" value="${b.iniciante}" min="0" max="100"></div>
+        <div class="field"><label for="cfg-base-flu">Diagnóstico CAED — % Fluente</label><input type="number" id="cfg-base-flu" value="${b.fluente}" min="0" max="100"></div>
+      </div>
+      <button class="btn btn-secondary" onclick="guardarConfig()">Guardar valores</button>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">Identidade visual</h2>
+      <p class="muted">O brasão oficial da Prefeitura do Cabo de Santo Agostinho já vem incluído no cabeçalho. Se quiser substituí-lo (por exemplo, por uma versão mais recente), clique no emblema no canto superior esquerdo e escolha um novo ficheiro de imagem (até 1,5 MB). A imagem fica guardada nesta conta.</p>
+    </div>
+
+    <div class="card">
+      <h2 style="margin-top:0;">Dados</h2>
+      <p class="muted">Os dados desta turma ficam guardados automaticamente e de forma privada nesta conta. Use o botão abaixo apenas se quiser recomeçar do zero (ex.: novo ano letivo).</p>
+      <button class="btn btn-danger" onclick="limparTudo()">🗑️ Apagar todos os dados desta turma</button>
+    </div>
+  `;
+}
+
+async function guardarConfig(){
+  const ini = parseInt(document.getElementById('cfg-iniciante').value, 10);
+  const inter = parseInt(document.getElementById('cfg-intermediario').value, 10);
+  const flu = parseInt(document.getElementById('cfg-fluente').value, 10);
+  const av = parseInt(document.getElementById('cfg-avancado').value, 10);
+  const provas = parseInt(document.getElementById('cfg-provas').value, 10);
+  const bp = parseInt(document.getElementById('cfg-base-pre').value, 10);
+  const bi = parseInt(document.getElementById('cfg-base-ini').value, 10);
+  const bf = parseInt(document.getElementById('cfg-base-flu').value, 10);
+  if(!isNaN(ini)) state.config.thresholds.iniciante = ini;
+  if(!isNaN(inter)) state.config.thresholds.intermediario = inter;
+  if(!isNaN(flu)) state.config.thresholds.fluente = flu;
+  if(!isNaN(av)) state.config.thresholds.avancado = av;
+  if(!isNaN(provas) && provas > 0) state.config.provasNecessarias = provas;
+  if(!isNaN(bp)) state.config.baseline.pre = bp;
+  if(!isNaN(bi)) state.config.baseline.iniciante = bi;
+  if(!isNaN(bf)) state.config.baseline.fluente = bf;
+  await saveState();
+  renderContent();
+  showToast('Valores guardados.');
+}
+async function limparTudo(){
+  if(!confirm('Isto vai apagar todos os estudantes e leituras desta turma. Não é possível desfazer. Continuar?')) return;
+  state = defaultState();
+  await saveState();
+  renderContent();
+  showToast('Dados apagados. A começar uma nova turma.');
+}
+
+/* ======================= INIT ======================= */
+async function init(){
+  state = await loadState();
+  await carregarLogoSalvo();
+  document.getElementById('hdr-date').textContent = new Date().toLocaleDateString('pt-BR', {weekday:'long', day:'2-digit', month:'long'});
+  renderTabs();
+  renderContent();
+  document.getElementById('loading-screen').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+}
+init();
+</script>
+</body>
+</html>
